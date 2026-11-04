@@ -1,0 +1,31 @@
+
+services:
+  qwen-server:
+    build: .
+    container_name: qwen3-server
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./models:/models:ro
+      - ./adapter:/adapter:ro
+
+    command:
+      - "-m"
+      - "/models/Qwen3-8B-Q4_K_M.gguf"
+      - "--lora"
+      - "/adapter/adapter.gguf"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--ctx-size"
+      - "2048"
+      - "--threads"
+      - "6"
+      - "--n-gpu-layers"
+      - "0"
+      - "--jinja"
+
+    restart: unless-stopped
