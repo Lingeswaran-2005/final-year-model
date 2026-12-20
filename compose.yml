@@ -21,7 +21,7 @@ services:
       - "--port"
       - "8000"
       - "--ctx-size"
-      - "2048"
+      - "8192"
       - "--threads"
       - "6"
       - "--n-gpu-layers"
